@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramu — Developer & Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0c0a09;
+      --bg-alt: #151311;
+      --bg-card: #1c1917;
+      --bg-hover: #292524;
+      --text: #fafaf9;
+      --text-mid: #d6d3d1;
+      --muted: #a8a29e;
+      --accent: #f59e0b;
+      --accent-lt: rgba(245, 158, 11, 0.15);
+      --border: #292524;
+      --border2: #44403c;
+      --tag-bg: rgba(245, 158, 11, 0.1);
+      --tag-text: #fbbf24;
+      --sidebar-w: 240px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      position: fixed;
+      top: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 32px 20px;
+      z-index: 50;
+    }
+
+    .sidebar-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .sidebar-tagline {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 32px;
+      font-family: 'DM Mono', monospace;
+      letter-spacing: 0.03em;
+    }
+
+    .sidebar-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: auto;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .sidebar-nav a:hover {
+      color: var(--text);
+      background: var(--bg-alt);
+    }
+
+    .sidebar-nav .icon {
+      font-size: 13px;
+      width: 18px;
+      text-align: center;
+      opacity: 0.7;
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 24px 0;
+    }
+
+    .sidebar-socials {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sidebar-socials a {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sidebar-socials a:hover {
+      color: var(--accent);
+      background: var(--accent-lt);
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+
+    .status-pill strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.35;
+      }
+    }
+
+    /* ── MAIN ── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      max-width: 100%;
+    }
+
+    section {
+      padding: 72px 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .inner {
+      max-width: 680px;
+    }
+
+    .sec-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-label::after {
+      content: '';
+      flex: 1;
+      max-width: 36px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.35;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 58px;
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--text);
+      letter-spacing: -1px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+      margin-top: 12px;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      padding-top: 88px;
+      padding-bottom: 88px;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 400px;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 60%, rgba(245, 158, 11, 0.08) 100%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--border2);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: var(--text-mid);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-mid);
+      border: 1px solid var(--border2);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-alt);
+      border-color: var(--text);
+    }
+
+    .leveling-up {
+      margin-top: 40px;
+      padding: 20px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      max-width: 520px;
+      align-items: center;
+    }
+
+    .leveling-up-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      width: 100%;
+      margin-bottom: -10px;
+    }
+
+    .level-item {
+      font-size: 14px;
+      color: var(--text-mid);
+      font-weight: 500;
+    }
+
+    .level-item span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    /* ── QUICK PROFILE ── */
+    #profile {
+      background: var(--bg-alt);
+    }
+
+    .profile-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .profile-card-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .profile-card p {
+      margin-top: 0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-mid);
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--bg);
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 28px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-text p+p {
+      margin-top: 14px;
+    }
+
+    .about-bullets {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .about-bullets li {
+      font-size: 15px;
+      color: var(--text-mid);
+      padding: 10px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.5;
+    }
+
+    .about-bullets li::before {
+      content: attr(data-n);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── SKILLS ── */
+    #skills {
+      background: var(--bg-alt);
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      transition: border-color 0.2s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--border2);
+    }
+
+    .skill-card h3 {
+      margin-bottom: 16px;
+    }
+
+    .skill-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .skill-list li {
+      font-size: 14px;
+      color: var(--muted);
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-list li:last-child {
+      border-bottom: none;
+    }
+
+    .skill-list li::before {
+      content: '–';
+      color: var(--border2);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .highlight-item {
+      color: var(--text-mid) !important;
+      font-weight: 500;
+    }
+
+    /* ── PROJECTS ── */
+    #projects {
+      background: var(--bg);
+    }
+
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 26px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: start;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: var(--border2);
+    }
+
+    .project-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .project-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.7;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border-radius: 4px;
+      font-size: 11px;
+      padding: 3px 10px;
+      font-family: 'DM Mono', monospace;
+      border: 1px solid rgba(180, 83, 9, 0.1);
+      font-weight: 500;
+    }
+
+    .tag-ai {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--accent);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .project-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-mid);
+      text-decoration: none;
+      border: 1px solid var(--border2);
+      border-radius: 6px;
+      padding: 6px 12px;
+      white-space: nowrap;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+
+    .project-link:hover {
+      background: var(--bg-alt);
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    /* ── WIN BANNER ── */
+    .win-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-top: 20px;
+    }
+
+    .win-badge span {
+      font-size: 16px;
+    }
+
+    /* ── GITHUB ── */
+    #github {
+      background: var(--bg-alt);
+    }
+
+    .gh-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+      max-width: 680px;
+    }
+
+    .gh-grid img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--bg);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 28px;
+      max-width: 500px;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      gap: 6px;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .contact-item:hover {
+      border-color: var(--text);
+      color: var(--text);
+      background: var(--bg-alt);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 20px 56px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ── FADE ── */
+    .fade {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fade.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+
+      .main {
+        margin-left: 0;
+      }
+
+      section {
+        padding: 48px 24px;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      .skill-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .skill-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .profile-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">Ramu</div>
+    <div class="sidebar-tagline">codebyramu · builder</div>
+
+    <ul class="sidebar-nav">
+      <li><a href="#profile"><span class="icon">○</span> Profile</a></li>
+      <li><a href="#about"><span class="icon">○</span> About</a></li>
+      <li><a href="#skills"><span class="icon">○</span> Skills</a></li>
+      <li><a href="#projects"><span class="icon">○</span> Projects</a></li>
+      <li><a href="#github"><span class="icon">○</span> GitHub</a></li>
+      <li><a href="#contact"><span class="icon">○</span> Contact</a></li>
+    </ul>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="sidebar-socials">
+      <a href="https://github.com/codebyramu" target="_blank">↗ github</a>
+      <a href="https://x.com/codebyramu" target="_blank">↗ x / twitter</a>
+      <a href="https://www.youtube.com/@KingRamu_Gamer" target="_blank">↗ youtube</a>
+      <a href="https://leetcode.com/codebyramu" target="_blank">↗ leetcode</a>
+    </div>
+
+    <div class="status-pill">
+      <div class="status-dot"></div>
+      Grinding <strong>CS50P</strong>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="inner fade">
+        <div class="hero-eyebrow">B.Tech CSE (AI/ML) · VISTAS, Chennai · 2nd Semester</div>
+        <h1>Think.<br><em>Code.</em><br>Launch.</h1>
+        <p>Building digital experiences, AI tools, and full-stack side projects from the ground up. You can find me
+          anywhere online as <strong style="color: var(--text);">codebyramu</strong>.</p>
+        <div class="btn-row">
+          <a href="#projects" class="btn btn-primary">See my work</a>
+          <a href="https://github.com/codebyramu" target="_blank" class="btn btn-secondary">GitHub →</a>
+        </div>
+        <div class="leveling-up">
+          <div class="leveling-up-title">Currently leveling up</div>
+          <div class="level-item">CS50P <span>· in progress</span></div>
+          <div class="level-item">Web Audio API <span>· exploring</span></div>
+          <div class="level-item">ML / AI <span>· core focus</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK PROFILE -->
+    <section id="profile">
+      <div class="inner fade">
+        <div class="sec-label">Quick Profile</div>
+        <h2>A snapshot</h2>
+        <div class="profile-cards">
+
+          <div class="profile-card">
+            <div class="profile-card-label">The Academic</div>
+            <p>B.Tech CSE (AI & ML) student at VISTAS, Chennai. Currently in my second semester, navigating both
+              engineering and a lot of side projects at once.</p>
+          </div>
+
+          <div class="profile-card">
+            <div class="profile-card-label">The Vibe Coder</div>
+            <p>I focus on high-level logic and vision while using AI to handle the heavy lifting of syntax. The idea
+              matters more than the boilerplate.</p>
+          </div>
+
+          <div class="profile-card">
+            <div class="profile-card-label">The Linux Enthusiast</div>
+            <p>Recently made the jump from Windows to Ubuntu — growing interest in system-level control and open-source
+              environments.</p>
+          </div>
+
+          <div class="profile-card">
+            <div class="profile-card-label">The Artist</div>
+            <p>Classical violinist and digital creator. Beyond the terminal, music and building are two sides of the
+              same drive to make something real.</p>
+          </div>
+
+        </div>
+
+        <div class="sec-label" style="margin-top: 36px; margin-bottom: 8px;">Achievements</div>
+        <div class="win-badge" style="margin-top: 0;">
+          <span>🥉</span> 3rd place — Velsathon 2026
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="inner fade">
+        <div class="sec-label">About</div>
+        <h2>Who I am</h2>
+        <div class="about-layout">
+          <img src="ramu.jpg" alt="Ramu" class="avatar">
+          <div class="about-text">
+            <p>I'm Ramu — B.Tech CSE (AI & ML) student at Vels Institute of Science, Technology & Advanced Studies,
+              Chennai.</p>
+            <p>Co-founder & CTO of <strong style="color: var(--text);">Eakalaiva</strong> — a free skill-tracking and
+              placement platform built specifically for Tier 2/3 engineering college students in Tamil Nadu.</p>
+            <p>I build browser-based tools, games, and AI-powered apps — usually single HTML files, always clean, zero
+              fluff. When I'm not shipping code, I'm gaming or thinking about what to build next.</p>
+          </div>
+        </div>
+
+        <ul class="about-bullets">
+          <li data-n="01">1st-year B.Tech CSE (AI/ML) student who genuinely loves coding, not just studying it.</li>
+          <li data-n="02">Thinks like a builder — doesn't stop at ideas, tries to turn them into real things.</li>
+          <li data-n="03">Strong in problem-solving; enjoys maths, physics, and logic-heavy thinking.</li>
+          <li data-n="04">Experimenting early with language AI, audio tools, and automation pipelines.</li>
+          <li data-n="05">Figuring out the path early — which already puts me ahead of many.</li>
+          <li data-n="06">I like to explore things. <strong style="color: var(--text);">I am a fast learner and catch up on things faster.</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="inner fade">
+        <div class="sec-label">Skills</div>
+        <h2>What I work with</h2>
+        <div class="skill-grid">
+
+          <div class="skill-card">
+            <h3>Languages</h3>
+            <ul class="skill-list">
+              <li>Python</li>
+              <li>C</li>
+              <li>C++</li>
+              <li>HTML / CSS / JS</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <h3>Frameworks & Tools</h3>
+            <ul class="skill-list">
+              <li>Flask</li>
+              <li>Three.js</li>
+              <li>Web Audio API</li>
+              <li>Git & GitHub</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <h3>Interests</h3>
+            <ul class="skill-list">
+              <li>Browser game dev</li>
+              <li>AI-powered tools</li>
+              <li>ML engineering</li>
+              <li>Audio / MIDI tools</li>
+              <li>Language AI systems</li>
+              <li>Chess</li>
+              <li class="highlight-item">Startup founder</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="inner fade">
+        <div class="sec-label">Projects</div>
+        <h2>Built by me</h2>
+        <p style="margin-bottom: 0;">Things I shipped that I'm actually proud of.</p>
+        <div class="project-list">
+
+          <div class="project-card">
+            <div>
+              <div class="project-name">ScreamZone</div>
+              <div class="project-desc">A voice-controlled browser game platform with three mini-games — Scream Bird,
+                Chicken Jump, Void Dodger — all controlled via your microphone. Single HTML file, zero dependencies.
+              </div>
+              <div class="project-tags">
+                <span class="tag">HTML / CSS / JS</span>
+                <span class="tag">Web Audio API</span>
+                <span class="tag">Game Dev</span>
+              </div>
+            </div>
+            <a href="https://github.com/codebyramu/ScreaminZone" target="_blank" class="project-link">GitHub →</a>
+          </div>
+
+          <div class="project-card">
+            <div>
+              <div class="project-name">Eakalaiva</div>
+              <div class="project-desc">A free skill-tracking and recruitment platform designed specifically for Tier
+                2/3 engineering students in Tamil Nadu. Streamlines how students showcase skills to recruiters.
+                Co-founded and built as CTO.</div>
+              <div class="project-tags">
+                <span class="tag">Web App</span>
+                <span class="tag">EdTech</span>
+                <span class="tag">Startup</span>
+              </div>
+            </div>
+            <div></div>
+          </div>
+
+          <div class="project-card">
+            <div>
+              <div class="project-name">Sasta Trust App</div>
+              <div class="project-desc">A web app with Google OAuth, deployed on Vercel. Built for real-world use, not
+                just for a course assignment.</div>
+              <div class="project-tags">
+                <span class="tag">Web App</span>
+                <span class="tag">Google OAuth</span>
+                <span class="tag">Vercel</span>
+              </div>
+            </div>
+            <a href="https://github.com/codebyramu/sasta_trust_app" target="_blank" class="project-link">GitHub →</a>
+          </div>
+
+          <div class="project-card">
+            <div>
+              <div class="project-name">Multi-AI Idea Evolution</div>
+              <div class="project-desc">A six-agent pipeline using the Anthropic API to iteratively evolve and critique
+                ideas. Each agent specialises in a different role — from generator to devil's advocate.</div>
+              <div class="project-tags">
+                <span class="tag tag-ai">✦ AI-powered</span>
+                <span class="tag">Python</span>
+                <span class="tag">Anthropic API</span>
+              </div>
+            </div>
+            <div></div>
+          </div>
+
+          <div class="project-card">
+            <div>
+              <div class="project-name">Bloxd.io Coding Assistant</div>
+              <div class="project-desc">A Flask-backed web app with a space-themed UI, OpenRouter/DeepSeek integration,
+                and a 482KB training prompt for Bloxd.io game scripting. Theme customisation and API key management
+                built in.</div>
+              <div class="project-tags">
+                <span class="tag tag-ai">✦ AI-powered</span>
+                <span class="tag">Flask</span>
+                <span class="tag">OpenRouter</span>
+              </div>
+            </div>
+            <div></div>
+          </div>
+
+          <div class="project-card">
+            <div>
+              <div class="project-name">Telugu → Tamil Pipeline</div>
+              <div class="project-desc">A language AI experiment converting Telugu religious texts to Tamil — exploring
+                multilingual NLP, script transliteration, and AI-assisted regional language processing.</div>
+              <div class="project-tags">
+                <span class="tag tag-ai">✦ AI-powered</span>
+                <span class="tag">NLP</span>
+                <span class="tag">Language AI</span>
+              </div>
+            </div>
+            <div></div>
+          </div>
+
+          <div class="project-card">
+            <div>
+              <div class="project-name">Vocara / Sound-to-MIDI Tools</div>
+              <div class="project-desc">Backend audio processing work exploring voice-to-MIDI and sound analysis tools —
+                bridging Indian classical music knowledge with signal processing and audio engineering.</div>
+              <div class="project-tags">
+                <span class="tag">Web Audio API</span>
+                <span class="tag">MIDI</span>
+                <span class="tag">Signal Processing</span>
+              </div>
+            </div>
+            <div></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- GITHUB -->
+    <section id="github">
+      <div class="inner fade">
+        <div class="sec-label">GitHub Activity</div>
+        <h2>Open source & building in public</h2>
+        <div class="gh-grid">
+          <img
+            src="https://github-readme-stats.vercel.app/api?username=codebyramu&show_icons=true&hide_border=true&bg_color=1c1917&title_color=f59e0b&icon_color=f59e0b&text_color=d6d3d1&hide=stars"
+            alt="GitHub Stats" />
+          <img
+            src="https://streak-stats.demolab.com?user=codebyramu&hide_border=true&background=1c1917&ring=f59e0b&fire=f59e0b&currStreakLabel=f59e0b&sideLabels=d6d3d1&dates=d6d3d1&currStreakNum=fafaf9&sideNums=fafaf9"
+            alt="GitHub Streak" />
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="inner fade">
+        <div class="sec-label">Contact</div>
+        <h2>Let's connect</h2>
+        <p>Open to collabs, interesting builds, or anyone who wants to talk AI, games, or code.</p>
+        <div class="contact-grid">
+          <a href="https://github.com/codebyramu" target="_blank" class="contact-item">GitHub</a>
+          <a href="https://x.com/codebyramu" target="_blank" class="contact-item">X / Twitter</a>
+          <a href="https://www.youtube.com/@KingRamu_Gamer" target="_blank" class="contact-item">YouTube</a>
+          <a href="https://leetcode.com/codebyramu" target="_blank" class="contact-item">LeetCode</a>
+          <a href="https://submit.cs50.io/users/codebyramu" target="_blank" class="contact-item">CS50</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>ramu · codebyramu · 2025</span>
+    </footer>
+
+  </main>
+
+  <script>
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.08 }
+    );
+    document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>
